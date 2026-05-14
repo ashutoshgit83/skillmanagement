@@ -1,0 +1,9 @@
+ID;employeeId;firstName;lastName;fullName;email;designation;department;location;dateOfJoining;totalExperience;sapExperience;skillCount;avgProficiency;status
+2a000001-0000-0000-0000-000000000001;EMP001;Rajesh;Kumar;Rajesh Kumar;rajesh.kumar@bosch.com;Senior SAP Consultant;SAP CoE;Bangalore;2018-03-15;12.0;8.5;6;4.2;Active
+2a000001-0000-0000-0000-000000000002;EMP002;Priya;Sharma;Priya Sharma;priya.sharma@bosch.com;SAP Technical Lead;SAP Development;Pune;2016-07-01;14.0;10.0;8;4.5;Active
+2a000001-0000-0000-0000-000000000003;EMP003;Michael;Weber;Michael Weber;michael.weber@bosch.com;SAP Functional Analyst;SAP CoE;Stuttgart;2019-01-10;9.0;6.0;5;3.8;Active
+2a000001-0000-0000-0000-000000000004;EMP004;Anita;Desai;Anita Desai;anita.desai@bosch.com;SAP BTP Developer;SAP Development;Bangalore;2020-06-20;7.0;4.5;7;3.6;Active
+2a000001-0000-0000-0000-000000000005;EMP005;Thomas;Mueller;Thomas Mueller;thomas.mueller@bosch.com;SAP Solution Architect;SAP Architecture;Munich;2014-02-01;16.0;13.0;9;4.8;Active
+2a000001-0000-0000-0000-000000000006;EMP006;Sunita;Patel;Sunita Patel;sunita.patel@bosch.com;SAP ABAP Developer;SAP Development;Coimbatore;2021-09-15;5.0;3.5;4;3.2;Active
+2a000001-0000-0000-0000-000000000007;EMP007;Hans;Schmidt;Hans Schmidt;hans.schmidt@bosch.com;SAP Basis Administrator;SAP Operations;Berlin;2017-04-01;11.0;9.0;5;4.0;Active
+2a000001-0000-0000-0000-000000000008;EMP008;Kavitha;Rajan;Kavitha Rajan;kavitha.rajan@bosch.com;SAP Analytics Consultant;SAP Analytics;Chennai;2019-11-01;8.0;5.5;6;3.9;Active

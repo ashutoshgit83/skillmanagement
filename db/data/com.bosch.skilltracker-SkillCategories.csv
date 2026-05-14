@@ -1,0 +1,9 @@
+ID;name;description;icon
+1a000001-0000-0000-0000-000000000001;SAP Functional Modules;Core SAP ERP functional modules like MM, SD, FI, CO, PP, etc.;sap-icon://functional-location
+1a000001-0000-0000-0000-000000000002;SAP Technical;ABAP, CDS, OData, RAP, CAP, Fiori development;sap-icon://developer-settings
+1a000001-0000-0000-0000-000000000003;SAP BTP & Cloud;SAP Business Technology Platform services and cloud solutions;sap-icon://cloud
+1a000001-0000-0000-0000-000000000004;SAP Analytics;SAP BW, BPC, SAC, Datasphere, Embedded Analytics;sap-icon://business-objects-experience
+1a000001-0000-0000-0000-000000000005;SAP Integration;PI/PO, CPI, API Management, Event Mesh;sap-icon://connected
+1a000001-0000-0000-0000-000000000006;SAP Extended Modules;EWM, TM, IBP, Ariba, SuccessFactors, Concur;sap-icon://add-product
+1a000001-0000-0000-0000-000000000007;Project Management;Activate, Agile, Waterfall, Solution Manager;sap-icon://project-definition-triangle-2
+1a000001-0000-0000-0000-000000000008;Basis & Security;System administration, authorization, GRC;sap-icon://shield

@@ -1,0 +1,113 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "skilldashboard",
+    "type": "application",
+    "title": "Skills Analytics Dashboard",
+    "description": "Analytical overview of associate skills and proficiency KPIs",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {
+      "mainService": {
+        "uri": "../../odata/v4/skill-analytics/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.121.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ushell": {},
+        "sap.fe.templates": {},
+        "sap.ui.comp": {},
+        "sap.suite.ui.generic.template": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "skilldashboard.i18n.i18n" }
+      }
+    },
+    "routing": {
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "SkillAnalyticsList",
+          "target": "SkillAnalyticsList"
+        }
+      ],
+      "targets": {
+        "SkillAnalyticsList": {
+          "type": "Component",
+          "id": "SkillAnalyticsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/SkillAnalytics",
+              "variantManagement": "Page",
+              "initialLoad": "Enabled",
+              "views": {
+                "paths": [
+                  {
+                    "primary": [{ "annotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant" }],
+                    "secondary": [{ "annotationPath": "com.sap.vocabularies.UI.v1.LineItem" }],
+                    "defaultPath": "primary"
+                  }
+                ]
+              },
+              "keyPerformanceIndicators": {
+                "AvgProficiency": {
+                  "dataPoint": { "title": "Avg Proficiency", "description": "Average proficiency across all skills" },
+                  "detail": { "defaultPresentationVariant": { "visualizations": ["@UI.Chart#profByCategory"] } }
+                },
+                "TotalSkills": {
+                  "dataPoint": { "title": "Total Skills", "description": "Total skill records tracked" },
+                  "detail": { "defaultPresentationVariant": { "visualizations": ["@UI.Chart#skillsByDept"] } }
+                },
+                "CurrentSkills": {
+                  "dataPoint": { "title": "Active Skills", "description": "Skills currently in use" },
+                  "detail": { "defaultPresentationVariant": { "visualizations": ["@UI.Chart#profDistribution"] } }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "enableExport": true,
+                    "quickVariantSelection": {
+                      "showCounts": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "contentDensities": { "compact": true, "cozy": true }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "analytical"
+  }
+}

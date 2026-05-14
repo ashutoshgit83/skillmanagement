@@ -1,0 +1,116 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "skillmanager",
+    "type": "application",
+    "title": "Associate Skills Manager",
+    "description": "Manage associate SAP skills, projects, and certifications",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {
+      "mainService": {
+        "uri": "../../odata/v4/skill-admin/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.121.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ushell": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "skillmanager.i18n.i18n" }
+      }
+    },
+    "routing": {
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "AssociatesList",
+          "target": "AssociatesList"
+        },
+        {
+          "pattern": "Associates({key}):?query:",
+          "name": "AssociatesObjectPage",
+          "target": "AssociatesObjectPage"
+        }
+      ],
+      "targets": {
+        "AssociatesList": {
+          "type": "Component",
+          "id": "AssociatesList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Associates",
+              "variantManagement": "Page",
+              "initialLoad": "Enabled",
+              "navigation": {
+                "Associates": {
+                  "detail": { "route": "AssociatesObjectPage" }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "actions": {
+                    "dashboardAction": {
+                      "press": "skillmanager.ext.controller.DashboardHandler.onOpenDashboard",
+                      "text": "Skills Dashboard",
+                      "visible": true,
+                      "requiresSelection": false
+                    },
+                    "analyticsAction": {
+                      "press": "skillmanager.ext.controller.AnalyticsHandler.onOpenAnalytics",
+                      "text": "Skills Analytics",
+                      "visible": true,
+                      "requiresSelection": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "AssociatesObjectPage": {
+          "type": "Component",
+          "id": "AssociatesObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Associates",
+              "editableHeaderContent": false
+            }
+          }
+        }
+      }
+    },
+    "contentDensities": { "compact": true, "cozy": true }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
